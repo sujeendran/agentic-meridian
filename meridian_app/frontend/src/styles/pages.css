@@ -1,0 +1,163 @@
+/* Page layouts (UX slices U3+): section navigation, detail pages, facts lists, disclosures. */
+@layer components {
+
+/* ---------------------------------------------------------------- section navigation (links, not tabs) */
+.ui-subnav { margin-block-end: var(--sp-4); }
+.ui-subnav > ul { display: flex; gap: var(--sp-1); margin: 0; padding: 0; overflow-x: auto; list-style: none; border-block-end: 1px solid var(--border); scrollbar-width: none; }
+.ui-subnav a {
+  position: relative; display: inline-flex; align-items: center; gap: var(--sp-2);
+  min-block-size: var(--control-h); padding: var(--sp-2) var(--sp-3);
+  color: var(--muted); font-weight: 700; text-decoration: none; white-space: nowrap;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.ui-subnav a:hover { color: var(--text); background: var(--row-hover); }
+.ui-subnav a:focus-visible { outline-offset: -2px; }
+/* current page: colour plus an underline drawn with a border (kept in forced-colours mode) */
+.ui-subnav a[aria-current="page"] { color: var(--accent); }
+.ui-subnav a[aria-current="page"]::after { content: ""; position: absolute; inset: auto 0 0; border-block-end: 3px solid var(--accent); }
+
+/* ---------------------------------------------------------------- data pages */
+.data-view { display: flex; flex-direction: column; max-inline-size: var(--page-max); }
+.data-page { display: flex; flex-direction: column; gap: var(--gap); min-inline-size: 0; }
+.card-pad { padding: 0 var(--sp-4); }
+.card-pad:empty { display: none; }
+.ui-table tbody tr.dim > td { opacity: .55; }
+
+/* ---------------------------------------------------------------- detail pages */
+.back-link { display: inline-flex; align-items: center; gap: var(--sp-1); align-self: flex-start; font-weight: 700; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.detail-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--sp-3); }
+.detail-title-block { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+.detail-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-xl); }
+.detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.detail-actions input { min-block-size: var(--control-h); }
+
+/* key facts as a definition list: label over value, wrapping in a row */
+.facts { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-5); margin: 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--panel-2); }
+.facts > div { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+.facts dt { color: var(--muted); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.facts dd { margin: 0; font-variant-numeric: tabular-nums; }
+.review-bar .ui-banner-actions input { min-inline-size: 220px; min-block-size: var(--control-h); }
+
+/* ---------------------------------------------------------------- disclosures for secondary content */
+.ui-details { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--panel); }
+.ui-details > summary {
+  display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4);
+  font-family: var(--font-headline); font-size: var(--fs-lg); color: var(--heading); cursor: pointer; list-style: none;
+}
+.ui-details > summary::-webkit-details-marker { display: none; }
+.ui-details > summary::before {
+  content: ""; flex: none; inline-size: .45em; block-size: .45em;
+  border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: rotate(-45deg);
+}
+.ui-details[open] > summary::before { transform: rotate(45deg); }
+.ui-details > summary .ui-muted { font-family: var(--font-body); font-size: var(--fs-sm); }
+.ui-details > :not(summary) { margin-inline: var(--sp-4); }
+.ui-details[open] { padding-block-end: var(--sp-4); }
+
+/* the import wizard's stepper sits above the cards */
+[data-testid="import-steps"] { margin-block-end: var(--sp-1); }
+}
+
+/* ---------------------------------------------------------------- settings: appearance */
+@layer components {
+.settings-note { margin: 0 0 var(--sp-3); }
+.settings-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--gap); }
+}
+
+/* ---------------------------------------------------------------- results and model pages (U4) */
+@layer components {
+.results-page, .model-page { display: flex; flex-direction: column; gap: var(--gap); min-inline-size: 0; max-inline-size: var(--page-max); }
+.results-page > .page-head, .model-page > .page-head { margin-block-end: 0; }
+/* back link on the left, previous / next on the right */
+.detail-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.step-links { display: flex; gap: var(--sp-4); }
+.step-links a { display: inline-flex; align-items: center; gap: var(--sp-1); font-weight: 700; text-decoration: none; }
+.step-links a:hover { text-decoration: underline; }
+/* headline numbers in one band: the same panel look as the facts list */
+.run-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: var(--sp-4);
+  padding: var(--sp-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--panel);
+}
+.run-stats .ui-stat-value { font-size: 26px; }
+.tab-stack { display: flex; flex-direction: column; gap: var(--gap); min-inline-size: 0; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--gap); align-items: start; }
+/* small labelled filters in a card's action row */
+.toolbar-field { display: inline-flex; align-items: center; gap: var(--sp-2); color: var(--muted); font-size: var(--fs-sm); }
+.toolbar-field select { min-block-size: var(--control-h); color: var(--text); font-size: var(--fs-body); }
+.run-name { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.banner-list { margin: 0; padding-inline-start: 1.2em; }
+.ui-text-warn { color: var(--warn); font-weight: 700; }
+}
+
+@layer components {
+/* stage-0: two columns when there is room, one when the copilot narrows the page */
+.stage0-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--gap); min-inline-size: 0; }
+.stage0-cols > * { min-inline-size: 0; }
+/* a short form on one line (wraps when narrow) */
+.inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding-block: var(--sp-1) var(--sp-3); }
+.inline-form input:not([type]) { flex: 1 1 14rem; min-inline-size: 0; min-block-size: var(--control-h); }
+/* long crumbs (config names) shorten instead of pushing the header actions away */
+.ui-breadcrumbs > ol > li > a { max-inline-size: 28ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* ---------------------------------------------------------------- results pages (U5) */
+@layer components {
+/* one bar of controls (curves): fields wrap, nothing scrolls sideways */
+.toolbar-card > .ui-card-body { padding: 0; gap: 0; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-3) var(--sp-4); }
+.toolbar-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.toolbar-link { margin-inline-start: auto; font-weight: 700; }
+.toolbar-card .computing, .toolbar-card .ui-empty, .toolbar-card .error-box { margin: 0 var(--sp-4) var(--sp-3); }
+/* two columns when there is room (explorer: adstock and curve points) */
+.auto-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--gap); margin-block-start: var(--sp-3); }
+.auto-cols > * { min-inline-size: 0; }
+.card-grid.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.page-note { margin: 0; }
+}
+
+/* ---------------------------------------------------------------- experiments and chat cards (U6) */
+@layer components {
+/* the fit budget as a band under the facts */
+.budget-band { margin: 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--panel); }
+/* the modeler's question must not be missed: accent edge, like the overview's next step */
+.question-card { border-inline-start: 4px solid var(--warn); }
+.choice-list { display: flex; flex-direction: column; gap: var(--sp-2); }
+.choice-list .ui-check { align-items: flex-start; }
+.choice-list .ui-check > input { margin-block-start: 3px; }
+.form-foot { display: flex; flex-direction: column; gap: var(--sp-2); }
+.form-foot .problem-list { margin: 0; padding-inline-start: 1.2em; }
+/* leaderboard: each scenario's changes on one line (full text on hover and in the expanded row) */
+.leaderboard .sc-summary, .leaderboard .sc-reason { max-inline-size: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* approval cards in the copilot: what, why, the summary, details folded, then the answer */
+.approval-card {
+  display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3);
+  border: 1px solid var(--border); border-inline-start: 4px solid var(--warn); border-radius: var(--radius);
+  background: var(--panel);
+}
+.approval-card[data-status="approved"] { border-inline-start-color: var(--ok); }
+.approval-card[data-status="denied"], .approval-card[data-status="expired"] { border-inline-start-color: var(--border); }
+.approval-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.approval-kicker { color: var(--muted); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.approval-card[data-status="pending"] .approval-kicker { color: var(--warn); }
+.approval-title { margin: 0; font-family: var(--font-headline); font-size: var(--fs-lg); font-weight: 400; color: var(--heading); }
+.approval-why { margin: 0; }
+.approval-card .confirm-summary { border-color: var(--border-subtle); background: var(--panel-2); }
+.approval-args > summary { color: var(--muted); font-size: var(--fs-sm); cursor: pointer; }
+.approval-args > pre, .approval-args > textarea { margin: var(--sp-1) 0 0; inline-size: 100%; max-block-size: 16rem; overflow: auto; }
+.approval-comment { min-block-size: var(--control-h); }
+.approval-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+}
+
+/* ---------------------------------------------------------------- long logs (U7)
+   Copilot chat, data-prep log and the modeler's transcript: the newest entries are always laid
+   out (the logs stick to the bottom), older ones only when scrolled to. The size placeholder
+   (remembered once rendered) keeps the scrollbar steady. */
+@layer components {
+.chat-log > :not(:nth-last-child(-n + 12)),
+.prep-log > :not(:nth-last-child(-n + 12)) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 120px;
+}
+}

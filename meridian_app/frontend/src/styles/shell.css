@@ -1,0 +1,166 @@
+/* App shell (UX slice U2): header, breadcrumbs, project navigation, main area, copilot panel,
+   popovers, and the Project Overview page. Same `components` layer as the shared components. */
+@layer components {
+
+/* ---------------------------------------------------------------- frame */
+.app { display: grid; grid-template-rows: auto minmax(0, 1fr); block-size: 100%; }
+.app-body { display: grid; grid-template-columns: 216px minmax(0, 1fr); min-block-size: 0; }
+.app[data-chat="open"] .app-body { grid-template-columns: 216px minmax(0, 1fr) 8px var(--chat-w, 400px); }
+
+/* ---------------------------------------------------------------- header */
+.app-header {
+  position: relative; display: flex; align-items: center; gap: var(--sp-3);
+  min-block-size: 64px; padding: 0 var(--sp-4) 0 var(--sp-2);
+  border-block-end: 1px solid var(--border); background: var(--panel);
+}
+.app-header-actions { display: flex; align-items: center; gap: var(--sp-1); margin-inline-start: auto; }
+/* hidden until focused; then pinned top-left so nothing shifts */
+.skip-link:not(:focus) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link:focus {
+  position: fixed; z-index: 100; inset-block-start: var(--sp-2); inset-inline-start: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3); border-radius: var(--radius);
+  background: var(--accent); color: var(--accent-fg); font-weight: 700; text-decoration: none;
+}
+
+/* ---------------------------------------------------------------- breadcrumbs */
+/* Keep the breadcrumbs visually distinct from the app name. */
+.ui-breadcrumbs { min-inline-size: 0; padding-inline-start: var(--sp-4); border-inline-start: 1px solid var(--border); font-size: 15px; }
+/* child combinators: the project switcher's list sits inside a crumb and must not pick these up */
+.ui-breadcrumbs > ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.ui-breadcrumbs > ol > li { display: inline-flex; align-items: center; gap: 2px; min-inline-size: 0; }
+.ui-breadcrumbs > ol > li + li::before { content: "/" / ""; margin-inline-end: var(--sp-2); color: var(--muted); }
+.ui-breadcrumbs > ol > li > a { color: var(--muted); text-decoration: none; }
+.ui-breadcrumbs > ol > li > a:hover { color: var(--accent); text-decoration: underline; }
+.ui-breadcrumbs > ol > li > a[aria-current="page"] { color: var(--text); font-weight: 700; }
+.crumb-switch.ui-btn { min-block-size: 24px; inline-size: 24px; padding: 0; border-radius: 50%; color: var(--muted); }
+
+/* ---------------------------------------------------------------- popovers (switcher, activity) */
+.ui-popover {
+  inline-size: min(360px, calc(100vw - 24px)); max-block-size: min(70vh, 560px); overflow: auto;
+  margin: 0; padding: var(--sp-3); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--panel); color: var(--text);
+}
+@supports (position-area: block-end) {
+  .ui-popover {
+    inset: auto; margin-block-start: 6px;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+  }
+  .ui-popover[data-align="start"] { position-area: block-end span-inline-end; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-popover {
+    opacity: 0; translate: 0 -.25rem;
+    transition: opacity, translate, display, overlay;
+    transition-duration: .15s;
+    transition-behavior: allow-discrete;
+  }
+  .ui-popover:popover-open {
+    opacity: 1; translate: 0 0; transition-duration: .1s;
+    @starting-style { opacity: 0; translate: 0 -.25rem; }
+  }
+}
+.ui-popover-title { margin: 0 0 var(--sp-2); font-size: var(--fs-lg); }
+.ui-popover { font-size: var(--fs-body); font-weight: 400; } /* not the crumb's size and weight */
+.ui-popover-links { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ui-popover-links a { display: flex; flex-direction: column; padding: var(--sp-2); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; }
+.ui-popover-links a:hover { background: var(--row-hover); }
+.ui-popover-links a[aria-current] { background: var(--selected); font-weight: 700; }
+.ui-popover-links a .ui-muted { font-size: var(--fs-sm); font-weight: 400; }
+.ui-popover-foot { display: block; margin-block-start: var(--sp-2); padding-block-start: var(--sp-2); border-block-start: 1px solid var(--border-subtle); font-weight: 700; }
+
+/* counts and dots next to button labels (the text equivalent is always in the accessible name) */
+.ui-count {
+  display: inline-grid; place-items: center; min-inline-size: 20px; block-size: 20px; padding: 0 6px;
+  border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-fg);
+  font-size: var(--fs-xs); font-weight: 700; line-height: 1;
+}
+.ui-count[data-tone="attention"] { background: var(--warn-soft); color: var(--warn); }
+.ui-dot { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--accent); }
+
+/* ---------------------------------------------------------------- project navigation */
+.app-nav {
+  display: flex; flex-direction: column; gap: var(--sp-4); overflow-y: auto;
+  padding: var(--sp-4) var(--sp-2); border-inline-end: 1px solid var(--border); background: var(--panel);
+}
+.app-nav-list { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.app-nav-heading {
+  display: block; margin-block-end: var(--sp-1); padding: 0 var(--sp-3);
+  color: var(--muted); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.app-nav-list a { position: relative; display: block; padding: 7px var(--sp-3); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+.app-nav-list a:hover { background: var(--row-hover); }
+/* current page: colour, weight and a bar, so it never depends on colour alone */
+.app-nav-list a[aria-current="page"] { background: var(--selected); color: var(--accent); font-weight: 700; }
+.app-nav-list a[aria-current="page"]::before { content: ""; position: absolute; inset: 7px auto 7px 0; border-inline-start: 3px solid var(--accent); }
+.app-nav-foot { margin-block-start: auto; padding-block-start: var(--sp-3); border-block-start: 1px solid var(--border-subtle); }
+
+/* ---------------------------------------------------------------- main area */
+.app-main { min-inline-size: 0; overflow: auto; padding: var(--sp-4) var(--sp-5) var(--sp-6); }
+/* Scroll areas are the containing block of their absolutely positioned descendants (visually hidden
+   live regions and captions). Otherwise those are placed against the page, below the window on a
+   long page, and the page itself grows a second scrollbar next to the main area's. */
+.app-main, .page-main, .app-nav, .chat-log { position: relative; }
+.app-main:focus, #page-title:focus { outline: none; } /* focus targets for the skip link, not controls */
+.app-main > .ui-banner { position: sticky; z-index: 4; inset-block-start: 0; margin-block-end: var(--sp-3); }
+.page-main { display: flex; flex-direction: column; gap: var(--sp-4); overflow: auto; padding: var(--sp-5) var(--sp-5) var(--sp-6); }
+.page-main > * { inline-size: 100%; max-inline-size: 1200px; margin-inline: auto; }
+.page-head { display: flex; flex-direction: column; gap: var(--sp-1); margin-block-end: var(--sp-4); }
+.page-head > p { margin: 0; }
+.page-title { margin-block: 0; font-size: var(--fs-2xl); } /* inline margins left to the page layout (centred on Settings) */
+
+/* ---------------------------------------------------------------- copilot panel */
+.app-body > .chat { grid-area: auto; min-block-size: 0; border-inline-start: 0; }
+.chat[hidden] { display: none; } /* the legacy display:flex would otherwise beat [hidden] */
+.chat-title { margin: 0; font-family: var(--font-headline); font-size: var(--fs-lg); font-weight: 400; color: var(--heading); }
+.chat-splitter { position: relative; border-inline: 1px solid var(--border); background: var(--panel); cursor: col-resize; touch-action: none; }
+.chat-splitter::before { content: ""; position: absolute; inset: 0 -8px; } /* a 24 px wide grab area */
+.chat-splitter::after { content: ""; position: absolute; inset-block: calc(50% - 16px); inset-inline-start: calc(50% - 1px); border-inline-start: 2px dotted var(--muted); }
+.chat-splitter:hover, .chat-splitter:focus-visible { background: var(--accent-soft); }
+.chat-splitter:focus-visible { outline-offset: -2px; }
+
+/* ---------------------------------------------------------------- activity panel */
+.activity { display: flex; flex-direction: column; gap: var(--sp-3); }
+.activity-head { margin: 0 0 var(--sp-1); color: var(--muted); font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.activity .tray { margin: 0; padding: 0; border: 0; }
+.attention-list { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
+.attention-list li { display: flex; align-items: center; gap: var(--sp-2); }
+.attention-list li::before { content: ""; flex: none; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--warn); }
+.attention-list li[data-tone="bad"]::before { background: var(--bad-fill); }
+.attention-list li[data-tone="info"]::before { background: var(--accent); }
+.attention-link {
+  padding: 3px 0; border: 0; background: none; color: var(--accent);
+  font: inherit; text-align: start; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
+.attention-empty { margin: 0; }
+
+/* ---------------------------------------------------------------- project overview */
+.overview { display: flex; flex-direction: column; max-inline-size: var(--page-max); container: overview / inline-size; }
+/* one column when narrow (copilot open); from 860 px two columns: the next step and the run on the
+   left, what needs you, what's running and the counts on the right, with their bottoms lined up;
+   recent runs below across both */
+.overview-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.overview-main, .overview-side { display: flex; flex-direction: column; gap: var(--gap); min-inline-size: 0; }
+@container overview (min-width: 860px) {
+  .overview-grid { grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr); }
+  .overview-recent { grid-column: 1 / -1; }
+  .overview-main > :last-child, .overview-side > :last-child { flex: 1; }
+}
+.overview-next { border-inline-start: 4px solid var(--accent); }
+.overview-next-text { margin: 0; font-family: var(--font-headline); font-size: var(--fs-xl); color: var(--heading); }
+.overview-stats { display: flex; flex-wrap: wrap; gap: var(--sp-5); }
+.overview-jobs { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.overview-jobs li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.overview-glance { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-2) var(--sp-4); margin: 0; padding: 0; list-style: none; }
+.overview-glance a { color: var(--text); }
+.overview-glance b { font-size: var(--fs-lg); }
+.overview-none { margin: 0; padding: 0 var(--sp-4) var(--sp-4); }
+}
+
+/* ---------------------------------------------------------------- page transitions (U7)
+   A short cross-fade between pages (lib.ts useRoute wraps page changes in a view transition);
+   none at all when the user asks for less motion. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

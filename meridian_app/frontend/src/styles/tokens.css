@@ -1,0 +1,184 @@
+/* Design tokens: neutral color palette, typography and spacing scales, density.
+   Layer order: later layers win regardless of selector specificity. */
+@layer tokens, base, legacy, components, utilities;
+
+@layer tokens {
+  :root {
+    /* ---- base palette ---- */
+    --c-blue: #2563eb;
+    --c-teal: #0f766e;
+    --c-amber: #d97706;
+    --c-red: #dc2626;
+    --c-violet: #7c3aed;
+    --c-cyan: #0891b2;
+    --c-green: #15803d;
+    --c-slate: #475569;
+    --c-orange: #c2410c;
+    --c-indigo: #4338ca;
+    --c-rose: #be123c;
+    --c-ochre: #a16207;
+    /* widest a page's content grows on big screens (pages scroll; the copilot sits beside them) */
+    --page-max: 1600px;
+    --chart-1: var(--c-blue); --chart-2: var(--c-teal); --chart-3: var(--c-amber); --chart-4: var(--c-red);
+    --chart-5: var(--c-violet); --chart-6: var(--c-cyan); --chart-7: var(--c-green); --chart-8: var(--c-orange);
+    --chart-9: var(--c-indigo); --chart-10: var(--c-rose); --chart-11: var(--c-slate); --chart-12: var(--c-ochre);
+    --chart-fg: #0f172a; --chart-label: #475569; --chart-grid: #e2e8f0; --chart-domain: #cbd5e1;
+    --chart-actual: #0f172a; --chart-expected: var(--c-blue); --chart-band: var(--c-blue);
+    --chart-baseline: #94a3b8; --chart-holdout: var(--c-amber);
+    --chart-media: var(--c-blue); --chart-non-media: var(--c-teal); --chart-organic: var(--c-amber);
+    --chart-current: #0f172a; --chart-saturation: var(--c-amber); --chart-peak: var(--c-violet);
+    --chart-optimized: var(--c-green); --chart-breakeven: var(--l-bad);
+    --chart-div-low: var(--c-blue); --chart-div-mid: #f1f5f9; --chart-div-high: var(--c-red);
+
+    /* ---- type ---- */
+    --font-headline: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body: var(--font-headline);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --fs-xs: 12px; --fs-sm: 13px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 20px; --fs-2xl: 24px;
+
+    /* ---- spacing, shape ---- */
+    --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+    --radius-sm: 6px; --radius: 8px; --radius-lg: 12px; --radius-pill: 999px;
+
+    /* ---- density: comfortable (default) ---- */
+    --fs-body: 14px;
+    --control-h: 34px;
+    --control-px: 14px;
+    --cell-py: 8px;
+    --cell-px: 12px;
+    --gap: 16px;
+
+    /* ---- light theme ---- */
+    --l-bg: #ffffff;
+    --l-panel: #ffffff;
+    --l-panel-2: #f1f5f9;
+    --l-border: #cbd5e1;
+    --l-border-subtle: #e2e8f0;
+    --l-text: #0f172a;
+    --l-muted: #475569;
+    --l-heading: #1e293b;
+    --l-accent: #2563eb;
+    --l-accent-hover: #1d4ed8;
+    --l-accent-fg: #ffffff;
+    --l-accent-soft: #dbeafe;
+    --l-ok: #166534;
+    --l-ok-soft: #dcfce7;
+    --l-warn: #854d0e;
+    --l-warn-soft: #fef3c7;
+    --l-bad: #b91c1c;
+    --l-bad-soft: #fee2e2;
+    --l-row-hover: #f1f5f9;
+    --l-selected: #dbeafe;
+    --l-seg-base: #94a3b8; --l-seg-media: #2563eb; --l-seg-nm: #0f766e; --l-seg-om: #d97706;
+
+    /* ---- dark theme (charts stay on white) ---- */
+    --d-bg: #0f172a;
+    --d-panel: #1e293b;
+    --d-panel-2: #334155;
+    --d-border: #475569;
+    --d-border-subtle: #334155;
+    --d-text: #ffffff;
+    --d-muted: #cbd5e1;
+    --d-heading: #ffffff;
+    --d-accent: #93c5fd;
+    --d-accent-hover: #bfdbfe;
+    --d-accent-fg: #0f172a;
+    --d-accent-soft: #1e3a8a;
+    --d-ok: #86efac;
+    --d-ok-soft: #14532d;
+    --d-warn: #fcd34d;
+    --d-warn-soft: #713f12;
+    --d-bad: #fca5a5;
+    --d-bad-soft: #7f1d1d;
+    --d-row-hover: #334155;
+    --d-selected: #1e3a8a;
+    --d-seg-base: #64748b; --d-seg-media: #60a5fa; --d-seg-nm: #2dd4bf; --d-seg-om: #fbbf24;
+
+    /* ---- semantic tokens: what components use (legacy names kept) ---- */
+    --bg: var(--l-bg); --panel: var(--l-panel); --panel-2: var(--l-panel-2);
+    --border: var(--l-border); --border-subtle: var(--l-border-subtle);
+    --text: var(--l-text); --muted: var(--l-muted); --heading: var(--l-heading);
+    --accent: var(--l-accent); --accent-hover: var(--l-accent-hover); --accent-fg: var(--l-accent-fg); --accent-soft: var(--l-accent-soft);
+    --focus: var(--l-accent);
+    --ok: var(--l-ok); --ok-soft: var(--l-ok-soft); --ok-fill: #22c55e;
+    --warn: var(--l-warn); --warn-soft: var(--l-warn-soft);
+    --bad: var(--l-bad); --bad-soft: var(--l-bad-soft); --bad-fill: #ef4444;
+    --bad-action: #b91c1c; --bad-action-hover: #991b1b;
+    --run: var(--l-accent); --run-soft: var(--l-accent-soft);
+    --row-hover: var(--l-row-hover); --selected: var(--l-selected);
+    --seg-base: var(--l-seg-base); --seg-media: var(--l-seg-media); --seg-nm: var(--l-seg-nm); --seg-om: var(--l-seg-om);
+
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: var(--d-bg); --panel: var(--d-panel); --panel-2: var(--d-panel-2);
+      --border: var(--d-border); --border-subtle: var(--d-border-subtle);
+      --text: var(--d-text); --muted: var(--d-muted); --heading: var(--d-heading);
+      --accent: var(--d-accent); --accent-hover: var(--d-accent-hover); --accent-fg: var(--d-accent-fg); --accent-soft: var(--d-accent-soft);
+      --focus: var(--d-accent);
+      --ok: var(--d-ok); --ok-soft: var(--d-ok-soft);
+      --warn: var(--d-warn); --warn-soft: var(--d-warn-soft);
+      --bad: var(--d-bad); --bad-soft: var(--d-bad-soft);
+      --run: var(--d-accent); --run-soft: var(--d-accent-soft);
+      --row-hover: var(--d-row-hover); --selected: var(--d-selected);
+      --seg-base: var(--d-seg-base); --seg-media: var(--d-seg-media); --seg-nm: var(--d-seg-nm); --seg-om: var(--d-seg-om);
+    }
+  }
+
+  /* The theme chosen in Settings (components/theme.ts) sets <meta name="color-scheme">; map it back to
+     the property, which CSS would otherwise override. Without script the meta stays "light dark". */
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+  :root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+  /* light-dark() follows color-scheme, so these honour the Settings choice and any subtree that pins a
+     scheme (charts). The media query block above stays as the fallback (system preference only). */
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --bg: light-dark(var(--l-bg), var(--d-bg)); --panel: light-dark(var(--l-panel), var(--d-panel)); --panel-2: light-dark(var(--l-panel-2), var(--d-panel-2));
+      --border: light-dark(var(--l-border), var(--d-border)); --border-subtle: light-dark(var(--l-border-subtle), var(--d-border-subtle));
+      --text: light-dark(var(--l-text), var(--d-text)); --muted: light-dark(var(--l-muted), var(--d-muted)); --heading: light-dark(var(--l-heading), var(--d-heading));
+      --accent: light-dark(var(--l-accent), var(--d-accent)); --accent-hover: light-dark(var(--l-accent-hover), var(--d-accent-hover));
+      --accent-fg: light-dark(var(--l-accent-fg), var(--d-accent-fg)); --accent-soft: light-dark(var(--l-accent-soft), var(--d-accent-soft));
+      --focus: var(--accent);
+      --ok: light-dark(var(--l-ok), var(--d-ok)); --ok-soft: light-dark(var(--l-ok-soft), var(--d-ok-soft));
+      --warn: light-dark(var(--l-warn), var(--d-warn)); --warn-soft: light-dark(var(--l-warn-soft), var(--d-warn-soft));
+      --bad: light-dark(var(--l-bad), var(--d-bad)); --bad-soft: light-dark(var(--l-bad-soft), var(--d-bad-soft));
+      --run: var(--accent); --run-soft: var(--accent-soft);
+      --row-hover: light-dark(var(--l-row-hover), var(--d-row-hover)); --selected: light-dark(var(--l-selected), var(--d-selected));
+      --seg-base: light-dark(var(--l-seg-base), var(--d-seg-base)); --seg-media: light-dark(var(--l-seg-media), var(--d-seg-media));
+      --seg-nm: light-dark(var(--l-seg-nm), var(--d-seg-nm)); --seg-om: light-dark(var(--l-seg-om), var(--d-seg-om));
+    }
+  }
+
+  /* compact density: set on <html data-density="compact"> from Settings */
+  :root[data-density="compact"] {
+    --fs-body: 13px;
+    --control-h: 28px;
+    --control-px: 10px;
+    --cell-py: 4px;
+    --cell-px: 8px;
+    --gap: 12px;
+  }
+}
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body, #root { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1.45;
+    /* keeps fallback fonts at the web font's x-height while fonts load */
+    font-size-adjust: from-font;
+  }
+  h1, h2 { font-family: var(--font-headline); font-weight: 600; color: var(--heading); margin: 0; }
+  h1 { font-size: var(--fs-2xl); line-height: 1.25; }
+  h2 { font-size: var(--fs-xl); line-height: 1.3; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  ::selection { background: var(--accent-soft); }
+  :root { accent-color: var(--accent); }
+}
