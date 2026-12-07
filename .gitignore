@@ -1,0 +1,50 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Unit test / coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# mypy / ruff caches
+.mypy_cache/
+.ruff_cache/
+.jax_cache/
+
+# IDE
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# runtime output (the bundled sample dataset is tracked)
+data/*
+!data/geo_all_channels.csv
+models/
+reports/
+
+# Playwright MCP output and demo recordings
+.playwright-mcp/output/
+demo_videos/

@@ -1,77 +1,84 @@
 {
-  "version": 1,
   "skills": {
     "google-agents-cli-adk-code": {
-      "source": "google/agents-cli",
-      "sourceType": "github",
+      "computedHash": "35ecc8c8b4e536c72e97503ff8fa40b3a7e2306da1bb9cac0a6cad50ddebbbf9",
       "skillPath": "skills/google-agents-cli-adk-code/SKILL.md",
-      "computedHash": "d372d09536c93072b8f8891c6da19c1030dd20e41be4fcc70dfeac0a2d4ab4dd"
+      "source": "google/agents-cli",
+      "sourceType": "github"
     },
     "google-agents-cli-deploy": {
-      "source": "google/agents-cli",
-      "sourceType": "github",
+      "computedHash": "08d1e467c361994050a7c8af685c5ccc79c3a2a51b751a18fab5adf29736092d",
       "skillPath": "skills/google-agents-cli-deploy/SKILL.md",
-      "computedHash": "8b32298f7d6b9a3b8013b49113afa4e95c867af7e7ffbb4ed5fb8de60d010662"
+      "source": "google/agents-cli",
+      "sourceType": "github"
     },
     "google-agents-cli-eval": {
-      "source": "google/agents-cli",
-      "sourceType": "github",
+      "computedHash": "7e72bc36c8428a336730c76bf50cf7997591eacfe962479fb33f85a5d75a3f9a",
       "skillPath": "skills/google-agents-cli-eval/SKILL.md",
-      "computedHash": "49b6f7a33c48fede22cf8ff3249cb73128037d98c9cd444fe105e929726d7106"
+      "source": "google/agents-cli",
+      "sourceType": "github"
     },
     "google-agents-cli-observability": {
-      "source": "google/agents-cli",
-      "sourceType": "github",
+      "computedHash": "7fddacf42d3c9624fb96eaa01e9f274520b8c2e6f70a7cbf9f9842a95bb21e4f",
       "skillPath": "skills/google-agents-cli-observability/SKILL.md",
-      "computedHash": "a1ac9534119a5c48ab2bee213946b27cf8f4214cd5ab65f97155351907621048"
+      "source": "google/agents-cli",
+      "sourceType": "github"
     },
     "google-agents-cli-publish": {
-      "source": "google/agents-cli",
-      "sourceType": "github",
+      "computedHash": "f4e032ebf510698107cb69a2678f2972f55df3fd49407ec0ecbd613d982d9cdd",
       "skillPath": "skills/google-agents-cli-publish/SKILL.md",
-      "computedHash": "71370d8a24c6138059181653acdb63f28832d8e8dfbd3b4e2fda3fc9734f381c"
+      "source": "google/agents-cli",
+      "sourceType": "github"
     },
     "google-agents-cli-scaffold": {
-      "source": "google/agents-cli",
-      "sourceType": "github",
+      "computedHash": "c86b9a8bbaa08e8e4e3379e25cebf61fb48d0715b4a564fe614be3c5a5e945b9",
       "skillPath": "skills/google-agents-cli-scaffold/SKILL.md",
-      "computedHash": "6387df16205b72f6064d4fa5cb4b6ed3883566dd628bfda4eb9ea2a2d62db4e7"
+      "source": "google/agents-cli",
+      "sourceType": "github"
     },
     "google-agents-cli-workflow": {
-      "source": "google/agents-cli",
-      "sourceType": "github",
+      "computedHash": "58c059c25a2b698e0291756c08b4391068475121f3d9dde9ecf8bb585f7aff6b",
       "skillPath": "skills/google-agents-cli-workflow/SKILL.md",
-      "computedHash": "fff35043a3a747f3f1d5b52c45c9b29129cd07964cc899e8eeb44108250142f7"
+      "source": "google/agents-cli",
+      "sourceType": "github"
     },
     "meridian-budget-optimization": {
-      "source": "google/meridian",
-      "sourceType": "github",
+      "computedHash": "2d09fb02a4856bb4a228bda1add7992a51a5663d5b834f482032278395a8d294",
       "skillPath": "skills/meridian_budget_optimization/SKILL.md",
-      "computedHash": "2c0a20943150c4c5e935db168964247cafa7d784122801a28a023865b8c41f9f"
+      "source": "google/meridian",
+      "sourceType": "github"
     },
     "meridian-doc-consultant": {
-      "source": "google/meridian",
-      "sourceType": "github",
+      "computedHash": "3e164a3ea91cb76035592242a1c0af0b57c981f8e38d3540d178cb01ec4b6306",
       "skillPath": "skills/meridian_doc_consultant/SKILL.md",
-      "computedHash": "54a1106b8f1b64a8b58d0345dcc016af45b44dbce3e097f80019b45bffa66fcb"
+      "source": "google/meridian",
+      "sourceType": "github"
     },
     "meridian-model-building": {
-      "source": "google/meridian",
-      "sourceType": "github",
+      "computedHash": "2129618e3715c55ccc50b45757cf01cad29d80bafa84515a8b8ad1432e39f018",
       "skillPath": "skills/meridian_model_building/SKILL.md",
-      "computedHash": "0c0fec9c3d630f5a98265b76673e02d64fe74f02b9679204c5acba5a213c679d"
+      "source": "google/meridian",
+      "sourceType": "github"
     },
     "meridian-result-visualization": {
-      "source": "google/meridian",
-      "sourceType": "github",
+      "computedHash": "91ddd25d277cba8270efd181bc3584e35635f397f2c9dbe6e360e368f4895780",
       "skillPath": "skills/meridian_result_visualization/SKILL.md",
-      "computedHash": "94f3931fc25a958245faaedec1ac7c91d083da1615f4f709f4e1fd2fcba49cc8"
+      "source": "google/meridian",
+      "sourceType": "github"
     },
     "meridian-scenario-planner": {
-      "source": "google/meridian",
-      "sourceType": "github",
+      "computedHash": "406e2ad7398d318261e629b644aee9d99037233480288ef3bea63448a8ea925c",
       "skillPath": "skills/meridian_scenario_planner/SKILL.md",
-      "computedHash": "d280eabcd3215883f9d615043c4d170e16f7580d65b1bab08d07e569fb161748"
+      "source": "google/meridian",
+      "sourceType": "github"
+    },
+    "modern-web-guidance": {
+      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+      "computedHash": "3bbe99737af239ef4acf33763f7cdf2c9695a0f9a46d07597908a264708d7002",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

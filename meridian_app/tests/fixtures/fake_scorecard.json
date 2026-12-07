@@ -1,0 +1,266 @@
+{
+  "outcome": "revenue",
+  "confidence_level": 0.9,
+  "fit": [
+    {
+      "eval_set": "all",
+      "r2": 0.9124,
+      "mape": 0.0412,
+      "wmape": 0.0398
+    },
+    {
+      "eval_set": "train",
+      "r2": 0.9231,
+      "mape": 0.0389,
+      "wmape": 0.0377
+    },
+    {
+      "eval_set": "test",
+      "r2": 0.7816,
+      "mape": 0.0627,
+      "wmape": 0.0605
+    }
+  ],
+  "convergence": {
+    "max_rhat": 1.0388,
+    "by_parameter": {
+      "mu_t": 1.0213,
+      "knot_values": 1.0388,
+      "alpha_m": 1.0071,
+      "beta_m": 1.0122,
+      "ec_m": 1.0156,
+      "eta_m": 1.0049,
+      "roi_m": 1.0167,
+      "gamma_n": 1.0094,
+      "xi_n": 1.0031,
+      "sigma": 1.0018
+    },
+    "n_over_1_1": 0,
+    "n_over_1_2": 0,
+    "converged": true
+  },
+  "health": {
+    "score": 87.5,
+    "status": "REVIEW",
+    "checks": [
+      {
+        "name": "Convergence",
+        "status": "PASS",
+        "message": "The model has likely converged, as all parameters have R-hat values < 1.2."
+      },
+      {
+        "name": "Baseline",
+        "status": "PASS",
+        "message": "The posterior probability that the baseline is negative is 0.00. We recommend visually inspecting the baseline time series in the Model Fit charts to confirm this."
+      },
+      {
+        "name": "BayesianPPP",
+        "status": "PASS",
+        "message": "The Bayesian posterior predictive p-value is 0.47. The observed total outcome is consistent with the model's posterior predictive distribution."
+      },
+      {
+        "name": "GoodnessOfFit",
+        "status": "PASS",
+        "message": "R-squared = 0.9124 (All), 0.9231 (Train), 0.7816 (Test); MAPE = 0.0412 (All), 0.0389 (Train), 0.0627 (Test); wMAPE = 0.0398 (All), 0.0377 (Train), 0.0605 (Test). These goodness-of-fit metrics are intended for guidance and relative comparison."
+      },
+      {
+        "name": "PriorPosteriorShift",
+        "status": "REVIEW",
+        "message": "The model did not significantly update its beliefs for some channels (OLV). This may indicate the data was not informative enough to move the posterior away from the prior."
+      },
+      {
+        "name": "ROIConsistency",
+        "status": "PASS",
+        "message": "The posterior distribution of the ROI is within a reasonable range, aligning with the custom priors you provided."
+      },
+      {
+        "name": "ImplausibleROI",
+        "status": "PASS",
+        "message": "All channels have plausible ROI estimates."
+      },
+      {
+        "name": "HighVariance",
+        "status": "PASS",
+        "message": "All channels have acceptable ROI variance."
+      }
+    ]
+  },
+  "channels": [
+    {
+      "channel": "TV",
+      "variable": "tv",
+      "spend": 40501748.0,
+      "incremental_outcome": 83644208.0,
+      "incremental_outcome_lo": 33346044.0,
+      "incremental_outcome_hi": 158927104.0,
+      "pct_of_outcome": 6.337801,
+      "roas": 2.0652,
+      "roas_lo": 0.823324,
+      "roas_hi": 3.923957,
+      "mroas": 1.112642,
+      "cpik": 0.011945,
+      "effectiveness": 0.015144
+    },
+    {
+      "channel": "Search",
+      "variable": "search",
+      "spend": 31320290.0,
+      "incremental_outcome": 42565164.0,
+      "incremental_outcome_lo": 16100663.0,
+      "incremental_outcome_hi": 88979832.0,
+      "pct_of_outcome": 3.225202,
+      "roas": 1.359028,
+      "roas_lo": 0.514065,
+      "roas_hi": 2.840965,
+      "mroas": 0.644115,
+      "cpik": 0.019511,
+      "effectiveness": 0.013103
+    },
+    {
+      "channel": "Social",
+      "variable": "social",
+      "spend": 12079334.0,
+      "incremental_outcome": 19810324.0,
+      "incremental_outcome_lo": 14839736.0,
+      "incremental_outcome_hi": 27960784.0,
+      "pct_of_outcome": 1.501047,
+      "roas": 1.640018,
+      "roas_lo": 1.228523,
+      "roas_hi": 2.314762,
+      "mroas": 0.857585,
+      "cpik": 0.012631,
+      "effectiveness": 0.012187
+    },
+    {
+      "channel": "Display",
+      "variable": "display",
+      "spend": 87860272.0,
+      "incremental_outcome": 116662952.0,
+      "incremental_outcome_lo": 58514760.0,
+      "incremental_outcome_hi": 180205440.0,
+      "pct_of_outcome": 8.839662,
+      "roas": 1.327824,
+      "roas_lo": 0.665998,
+      "roas_hi": 2.051046,
+      "mroas": 0.798521,
+      "cpik": 0.016997,
+      "effectiveness": 0.010348
+    },
+    {
+      "channel": "OLV",
+      "variable": "olv",
+      "spend": 47730724.0,
+      "incremental_outcome": 64568896.0,
+      "incremental_outcome_lo": 13050263.0,
+      "incremental_outcome_hi": 138480336.0,
+      "pct_of_outcome": 4.892446,
+      "roas": 1.352774,
+      "roas_lo": 0.273414,
+      "roas_hi": 2.901283,
+      "mroas": 0.588011,
+      "cpik": 0.024148,
+      "effectiveness": 0.010541
+    }
+  ],
+  "non_media": [
+    {
+      "name": "Price",
+      "variable": "avg_price",
+      "incremental_outcome": -40879683.0,
+      "pct_of_outcome": -3.1,
+      "pct_lo": -4.62,
+      "pct_hi": -1.71,
+      "coefficient": -0.4213
+    },
+    {
+      "name": "TPR",
+      "variable": "tpr_depth",
+      "incremental_outcome": 71209770.0,
+      "pct_of_outcome": 5.4,
+      "pct_lo": 3.38,
+      "pct_hi": 7.52,
+      "coefficient": 0.3087
+    }
+  ],
+  "contributions": {
+    "total_outcome": 1318699437.76,
+    "baseline_pct": 72.9038,
+    "media_pct": 24.7962,
+    "non_media_pct": 2.3
+  },
+  "negative_baseline_probability": 0.0,
+  "prior_shift": [
+    {
+      "parameter": "roi_m",
+      "variable": "TV",
+      "prior_mean": 2.0473,
+      "prior_sd": 2.3864,
+      "posterior_mean": 2.0652,
+      "posterior_sd": 0.9228,
+      "shift_sd": 0.0075,
+      "sd_ratio": 0.3867
+    },
+    {
+      "parameter": "roi_m",
+      "variable": "Search",
+      "prior_mean": 1.9196,
+      "prior_sd": 2.3816,
+      "posterior_mean": 1.359,
+      "posterior_sd": 0.7271,
+      "shift_sd": 0.2354,
+      "sd_ratio": 0.3053
+    },
+    {
+      "parameter": "roi_m",
+      "variable": "Social",
+      "prior_mean": 2.6591,
+      "prior_sd": 1.1036,
+      "posterior_mean": 1.64,
+      "posterior_sd": 0.3255,
+      "shift_sd": 0.9234,
+      "sd_ratio": 0.2949
+    },
+    {
+      "parameter": "roi_m",
+      "variable": "Display",
+      "prior_mean": 1.472,
+      "prior_sd": 2.4042,
+      "posterior_mean": 1.3278,
+      "posterior_sd": 0.4184,
+      "shift_sd": 0.06,
+      "sd_ratio": 0.174
+    },
+    {
+      "parameter": "roi_m",
+      "variable": "OLV",
+      "prior_mean": 1.7832,
+      "prior_sd": 1.5123,
+      "posterior_mean": 1.3528,
+      "posterior_sd": 0.8467,
+      "shift_sd": 0.2846,
+      "sd_ratio": 0.5599
+    },
+    {
+      "parameter": "gamma_n",
+      "variable": "Price",
+      "prior_mean": 0.0,
+      "prior_sd": 5.0,
+      "posterior_mean": -0.4213,
+      "posterior_sd": 0.1102,
+      "shift_sd": 0.0843,
+      "sd_ratio": 0.022
+    },
+    {
+      "parameter": "gamma_n",
+      "variable": "TPR",
+      "prior_mean": 0.0,
+      "prior_sd": 5.0,
+      "posterior_mean": 0.3087,
+      "posterior_sd": 0.0954,
+      "shift_sd": 0.0617,
+      "sd_ratio": 0.0191
+    }
+  ],
+  "warnings": [],
+  "seconds": 41.7
+}

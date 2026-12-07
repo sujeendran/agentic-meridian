@@ -1,0 +1,13 @@
+# On top of the repo's .venv (google-meridian, tensorflow, fastapi, uvicorn, pandas, altair)
+google-adk
+# Pinned: litellm was hit by PyPI supply-chain attacks (1.82.7/1.82.8 in Mar 2026,
+# 1.107.0 in Oct 2026). 1.103.1 is verified against the PyPI wheel hash, has no
+# OSV advisories, and includes the GHSA-7hp6-4w63-5g45 fix. Upgrade deliberately:
+# pick a release >=7 days old and check https://osv.dev/list?ecosystem=PyPI&q=litellm first.
+litellm==1.103.1
+python-multipart
+# v2 (api/, store/, recipes/): only present transitively via mlflow, or not at all
+sqlalchemy[asyncio]>=2.0
+pyarrow
+python-calamine
+holidays==0.109  # country holiday calendars (S7 derived variables); 0.110+ needs python-dateutil 4
