@@ -1,0 +1,11 @@
+Agentic Meridian
+
+Copyright 2026 Sujeendran Menon
+
+Licensed under the Apache License, Version 2.0.
+
+This project may include or depend on third-party software components.
+Such components are subject to their respective licenses and copyright
+notices. Users are responsible for reviewing and complying with the
+terms of any third-party software used with or distributed as part of
+this project.

@@ -157,3 +157,10 @@ for the detailed app reference, environment variables and background-job behavio
 
 - [Known issues](meridian_app/docs/KNOWN_ISSUES.md): current open issues.
 - [Rehearsal plan](meridian_app/docs/rehearsal/REHEARSAL_PLAN.md): fresh-start copilot rehearsal.
+
+## License
+
+This project is licensed under the Apache License 2.0. See the [LICENSE file](LICENSE.txt) for details.
+
+### Third-Party Software
+This project depends on third-party open-source software. Each dependency remains licensed under its own terms. Refer to the respective projects for applicable license information.
